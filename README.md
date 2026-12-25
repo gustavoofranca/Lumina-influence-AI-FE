@@ -1,28 +1,22 @@
 # Lumina Influence AI
 
-> SaaS de auditoria de performance de influenciadores digitais, com IA multimodal (Google Gemini).
-> TCC de Engenharia de Software — Gustavo Henrique França.
+Auditoria de marketing de influência para agências, em que cada número diz de onde veio. Quando a plataforma não entrega o dado, o campo fica vazio em vez de receber uma estimativa.
 
-**Tagline:** *"Pare de queimar verba com métricas de vaidade."*
+**No ar:** [lumina.gustavofranca.tech](https://lumina.gustavofranca.tech) · **API:** [Lumina-influence-AI-BE](https://github.com/gustavoofranca/Lumina-influence-AI-BE)
+
+![Página inicial do Lumina](src/assets/readme/landing.webp)
+
+TCC de Engenharia de Software de Gustavo Henrique França.
 
 ---
 
-## Status
+## O que faz
 
-**Aplicação integrada — pronta para banca.**
-
-As onze etapas de front-end estão concluídas: landing pública, autenticação,
-dashboard, listagem e análise individual de criadores, campanhas com
-benchmarking, relatórios em A4 e configurações. Desde a B11 **as telas consomem
-a API real** — não há dado fictício no front-end.
-
-O que o usuário faz na tela chega ao banco: conectar e sincronizar contas
-sociais, rodar análise do Gemini sobre conteúdo real, decidir sobre as
-recomendações da IA (com autoria e data), gerir participantes de campanha,
-editar e excluir criador, campanha e a própria conta.
-
-O que ainda vem do seed é dado de **demonstração**, e está rotulado como tal na
-interface — ver *Limites conhecidos*, abaixo.
+- Entrada por e-mail e senha, Google ou Microsoft, com segundo fator (TOTP).
+- Painel, listagem e análise individual de criadores, com diagnóstico por IA (Google Gemini).
+- Campanhas com comparação entre criadores.
+- Relatórios em A4.
+- As telas consomem a API real; o que vem de dados de exemplo aparece rotulado na interface.
 
 ---
 
@@ -38,6 +32,8 @@ interface — ver *Limites conhecidos*, abaixo.
 ---
 
 ## Comandos
+
+O front precisa da [API](https://github.com/gustavoofranca/Lumina-influence-AI-BE) rodando. O endereço vem de `VITE_API_BASE_URL` (padrão: `http://localhost:5000/api/v1`).
 
 ```bash
 # Instalar dependências
@@ -56,22 +52,7 @@ npm run preview
 npm run test:unit
 ```
 
-Para a banca: rode `npm run dev` e abra `http://localhost:5173` no Chrome em janela maximizada (a UI é desktop-first).
-
----
-
-## Fluxo de demonstração sugerido
-
-1. **`/`** — Landing pública: rolar pelas 7 seções (Hero com card flutuante "IA Detectou", Comparativo Caos vs Inteligência, 3 Pilares, Planos)
-2. Clicar em **Começar agora** → **`/cadastro`** (e-mail e senha, com CNPJ) — ou, em `/login`, **Entrar na conta de demonstração**
-3. **`/app/dashboard`** — Visão geral com KPIs, Growth Trajectory, Diagnóstico em destaque, Top Networks, Network Density
-4. Sidebar → **Influenciadores** — filtrar por plataforma/status/faixa, abrir Marina Costa (a tela mais densa do produto)
-5. Tab **Diagnóstico IA** — Sentiment Heatmap (24H/7D), Audience Integrity, Video Audit, Neural Confidence, Transcript com timestamps, Recomendações (aceitar/ignorar)
-6. Sidebar → **Campanhas** → abrir "Verão 2026" — header completo, benchmarking de criadores, radar de performance multidimensional
-7. Sidebar → **Relatórios** → **Novo Relatório** → wizard 4 passos → preview A4 em "papel"
-8. Sidebar → **Configurações** — perfil, agência, integrações conectadas, equipe, plano com uso
-9. Topbar → avatar → **Sair**
-10. **404**: tentar `/qualquer-coisa` → tela de erro customizada
+A interface é pensada primeiro para desktop.
 
 ---
 
@@ -85,7 +66,8 @@ src/
 │   ├── charts/         # AreaStackedChart, DonutChart, RadarChart
 │   ├── layout/         # Sidebar, Topbar, RouteTransition
 │   ├── auth/           # ProtectedRoute
-│   ├── landing/        # 7 seções da landing pública
+│   ├── landing/        # seções da landing pública
+│   ├── legal/          # privacidade, termos e exclusão de dados
 │   ├── dashboard/      # KpiGrid, GrowthCard, etc.
 │   ├── influenciadores/ # listagem (filtros, tabela, modal)
 │   ├── influenciador/  # análise individual + tabs + sub-cards do diagnóstico
@@ -115,6 +97,9 @@ src/
 |-----------------------------------|--------------------------------------------|
 | `/`                               | Landing pública                            |
 | `/login` `/cadastro` | Entrada por e-mail e senha ou Google            |
+| `/entrar/verificacao` `/entrar/ativar-2fa` | Segundo fator (TOTP)               |
+| `/conectar/:token`                | Link para o criador conectar a própria conta |
+| `/privacidade` `/termos` `/exclusao-de-dados` | Páginas legais             |
 | `/verifique-seu-email` `/verificar-email` | Confirmação de e-mail (link recebido por e-mail) |
 | `/recuperar-senha` `/redefinir-senha` | Recuperação e troca de senha               |
 | `/app/dashboard`                  | Visão geral                                |
@@ -123,6 +108,7 @@ src/
 | `/app/campanhas`                  | Listagem em cards                          |
 | `/app/campanhas/nova`             | Wizard de criação (3 passos)               |
 | `/app/campanhas/:id`              | Detalhe + benchmarking + radar             |
+| `/app/diagnostico`                | Diagnóstico                                |
 | `/app/relatorios`                 | Listagem                                   |
 | `/app/relatorios/novo`            | Wizard + preview A4 (4 passos)             |
 | `/app/configuracoes/:tab`         | 6 sub-páginas (perfil, agencia, integracoes, equipe, plano, preferencias) |
@@ -143,7 +129,7 @@ src/
 Escala completa (50–900/950) e tokens semânticos (`bg-base`, `bg-surface`, `text-primary` etc.) em [`tailwind.config.js`](./tailwind.config.js).
 
 **Tipografia:**
-- **Plus Jakarta Sans** (`font-display`) — headlines, display (600/700/800)
+- **Bricolage Grotesque** (`font-display`) — headlines, display (600/700/800)
 - **Inter** (`font-sans`) — body, labels, UI (400/500/600/700)
 
 ---
@@ -155,11 +141,11 @@ Escala completa (50–900/950) e tokens semânticos (`bg-base`, `bg-surface`, `t
   em contraste AA por teste automatizado.
 - **Access token em `sessionStorage`, nunca em `localStorage`.** A sessão
   sobrevive ao F5 e morre com a aba — decisão registrada na
-  [ADR-001](../Lumina-Influence-AI-BE/docs/adr/0001-jwt-stateless-sem-revogacao.md)
+  [ADR-001](https://github.com/gustavoofranca/Lumina-influence-AI-BE/blob/main/docs/adr/0001-jwt-stateless-sem-revogacao.md)
   e travada por teste ponta a ponta. `localStorage` continua vedado: o token não
   é revogável, e persistir entre sessões do navegador alargaria a janela dele.
 - **Sem TypeScript** nesta fase.
-- **Sem libs de UI prontas** (Material/Chakra/Antd) — tudo do zero com Tailwind.
+- **Sem biblioteca de componentes pronta** (Material, Chakra, Antd); a base é Tailwind.
 - Toda string visível ao usuário passa por `t('chave')` do `react-i18next`.
 - Composição de classes Tailwind sempre via `cn()` (`src/lib/cn.js`).
 - Ícones são lucide-react (sem importar de outras libs).
@@ -195,12 +181,12 @@ e não podem ir no HTML:
 
 - **Instagram e TikTok** respondem `platform_not_configured`: exigem HTTPS
   público e App Review aprovado. O YouTube está conectado por OAuth real. Ver
-  [`docs/meta-app-review.md`](../Lumina-Influence-AI-BE/docs/meta-app-review.md).
+  [`docs/meta-app-review.md`](https://github.com/gustavoofranca/Lumina-influence-AI-BE/blob/main/docs/meta-app-review.md).
 - **A divisão entre alcance orgânico e pago vem do seed** — nenhuma das
   plataformas concede essa métrica sem programa comercial
-  ([ADR-005](../Lumina-Influence-AI-BE/docs/adr/0005-alcance-organico-e-pago-vem-do-seed.md)).
+  ([ADR-005](https://github.com/gustavoofranca/Lumina-influence-AI-BE/blob/main/docs/adr/0005-alcance-organico-e-pago-vem-do-seed.md)).
 - **ROI e CAC são proxies declarados**, não números financeiros medidos
-  ([ADR-002](../Lumina-Influence-AI-BE/docs/adr/0002-kpis-financeiros-como-proxies.md)).
+  ([ADR-002](https://github.com/gustavoofranca/Lumina-influence-AI-BE/blob/main/docs/adr/0002-kpis-financeiros-como-proxies.md)).
 
 ## Fora do escopo do TCC
 
